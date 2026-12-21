@@ -129,7 +129,7 @@ export const projects = [
       'Serverless back end on Firebase Cloud Functions + Firestore so the whole family sees changes live',
       'One-click PDF export of the final itinerary with jsPDF',
     ],
-    links: [{ label: 'Live Site', url: 'https://durbanfamilytrip.web.app' }],
+    links: [{ label: 'Live Site', url: 'https://durbanfamilytrip.web.app' }, { label: 'GitHub', url: 'https://github.com/tshidzi02/family-trip-app' }],
   },
   {
     id: 'giftly',
@@ -144,7 +144,7 @@ export const projects = [
       'Claiming runs through Firebase Cloud Functions + Firestore so each gift and each code is tracked in one place',
       'Imports products straight from South African retailer links (Takealot and others)',
     ],
-    links: [{ label: 'Live Site', url: 'https://giftly-ae2bc.web.app' }],
+    links: [{ label: 'Live Site', url: 'https://giftly-ae2bc.web.app' }, { label: 'GitHub', url: 'https://github.com/tshidzi02/giftly' }],
   },
   {
     id: 'exam-2026',
@@ -159,7 +159,7 @@ export const projects = [
       'Notes Studio and Card Studio for generating colour-coded study packs, A5 flashcards and mock exams from course material',
       'AI study tutor grounded in each module\'s own notes, with an Exam Day Mode that locks the tutor during exam windows',
     ],
-    links: [{ label: 'Live Site', url: 'https://exam-2026-mutshidzi.web.app/' }],
+    links: [{ label: 'Live Site', url: 'https://exam-2026-mutshidzi.web.app/' }, { label: 'GitHub', url: 'https://github.com/tshidzi02/exam-2026' }],
   },
   {
     id: 'audiobook',
