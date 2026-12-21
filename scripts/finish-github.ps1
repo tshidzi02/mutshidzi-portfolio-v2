@@ -55,7 +55,7 @@ $rows = foreach ($p in $plan) {
   if (-not $folder -or -not (Test-Path $folder)) { Warn "$($p[0]): folder not found ($folder) - it will be skipped"; $folder = '' }
   [pscustomobject]@{ name = $p[0]; path = $folder; visibility = $p[2]; description = $p[3] }
 }
-$rows | Export-Csv $csvOut -NoTypeInformation -Encoding utf8
+$rows | Export-Csv $csvOut -Encoding utf8
 $rows | Format-Table name, path -AutoSize | Out-Host
 Write-Host '  (CodeTeach, UNISA Tracker, React Task Manager, SEIR and the algorithms library are already on GitHub.)' -ForegroundColor DarkGray
 
@@ -84,7 +84,7 @@ Set-Location $portfolio
 # ------------------------------------------------------------------ summary
 Step 'Summary'
 if (Test-Path $allResults) {
-  Import-Csv $allResults | Format-Table name, status, url, note -AutoSize -Wrap | Out-Host
+  Import-Csv $allResults | Format-Table name, status, url -AutoSize | Out-Host
 }
 if ($deployOk) { Write-Host '  Portfolio redeployed with the new links.' -ForegroundColor Green }
 else { Write-Host '  The portfolio deploy failed - see above, then run .\update.ps1' -ForegroundColor Red }

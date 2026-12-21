@@ -59,7 +59,7 @@ $ignoreLines = @(
   '.venv/', 'venv/', '__pycache__/', '*.pyc',
   '*.log', 'firebase-debug.log', 'firestore-debug.log',
   '*.pem', '*.key', 'id_rsa*', '*serviceAccount*.json', '*firebase-adminsdk*.json', 'credentials.json', 'token.json',
-  'client_secret*.json', '*client_secret*.json', 'project_export*.txt', '*.p12', '*.pfx',
+  'client_secret*.json', '*client_secret*.json', 'project_export*.txt', 'MyWholeProject*.txt', '*.p12', '*.pfx',
   '*.sqlite', '*.sqlite3', '*.db', 'functions/app/', 'scripts/deploy-logs/', 'scripts/github-results.csv',
   '.DS_Store', 'Thumbs.db'
 )
@@ -90,7 +90,10 @@ function Drop-FirebaseWebKeys($lines) {
     Where-Object { ($_ -match $realKey) -or ($_ -notmatch '(?i)(your[_-]|_here\b|<[^>]+>|x{6,}|placeholder|changeme|example[_-]?key|replace[_-]?me|\.\.\.)') }
 }
 # this script and the zip tool contain the key patterns themselves - don't scan them
-$scanSkip = @('.', ':!scripts/publish-to-github.ps1', ':!scripts/zip-for-claude.ps1')
+# also skip installed libraries (.venv, node_modules): they contain example keys, not yours
+$scanSkip = @('.', ':!scripts/publish-to-github.ps1', ':!scripts/zip-for-claude.ps1',
+  ':(exclude,glob)**/site-packages/**', ':(exclude,glob)**/node_modules/**',
+  ':(exclude,glob).venv/**', ':(exclude,glob)venv/**', ':(exclude,glob)**/.venv/**', ':(exclude,glob)**/venv/**')
 
 function Publish-One($path, $name, $isPrivate, $description) {
   $result = [ordered]@{ name = $name; status = ''; url = ''; note = '' }
@@ -113,7 +116,7 @@ function Publish-One($path, $name, $isPrivate, $description) {
     if (-not (Test-Path '.git')) { git init -b main | Out-Null; Write-Host "  new git repo" }
 
     # stop tracking anything that should now be ignored (e.g. an .env committed earlier)
-    git rm -r --cached --quiet --ignore-unmatch .env .env.local node_modules dist build functions/app 'client_secret*.json' 'project_export*.txt' 2>$null | Out-Null
+    git rm -r --cached --quiet --ignore-unmatch .env .env.local node_modules dist build functions/app .venv venv '__pycache__' 'client_secret*.json' 'project_export*.txt' 'MyWholeProject*.txt' 2>$null | Out-Null
     git add -A 2>$null
 
     # 1) secret scan of everything about to be uploaded
@@ -211,7 +214,8 @@ if ($List) {
 }
 
 Step "Summary"
-$results | Format-Table name, status, url, note -AutoSize -Wrap
+$results | Format-Table name, status, url -AutoSize | Out-Host
+$results | Where-Object { $_.note } | ForEach-Object { Write-Host "  $($_.name): $($_.note)" -ForegroundColor Yellow }
 $out = Join-Path $here 'scripts\github-results.csv'
 $results | Export-Csv $out
 Write-Host "Saved to $out - paste the links into your portfolio's /admin > projects (Links box: GitHub | url)."
