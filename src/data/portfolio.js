@@ -50,13 +50,14 @@ export const projects = [
     status: 'live',
     featured: true,
     hasDemo: true,
-    tags: ['React / Vite', 'Flask', 'PostgreSQL', 'GPT-4o', 'DigitalOcean', 'JWT / OAuth', 'LaTeX'],
+    tags: ['React / Vite', 'Flask', 'PostgreSQL', 'GPT-4o', 'Cloud Run', 'Cloud SQL', 'Firebase', 'JWT / OAuth', 'LaTeX'],
     points: [
       'Architected a full-stack SaaS with React + Flask, using GPT-4o to generate ATS-optimised CVs and cover letters tailored to each job description',
       'Engineered semantic similarity scoring with OpenAI embeddings and cosine similarity for live ATS match scores and skills-gap analysis',
       'Built two CV export pipelines: Word via docxtpl + Jinja2 templates, and PDF via a XeLaTeX template path with .pdf and .tex downloads',
-      'RESTful APIs with JWT auth and Google OAuth 2.0, PostgreSQL persistence, deployed to DigitalOcean behind Nginx with SSL (Certbot)',
+      'RESTful Flask API with JWT auth and Google OAuth 2.0, containerised on Google Cloud Run with Cloud SQL (PostgreSQL); React front end on Firebase Hosting',
       'AI tools suite: Interview Prep, LinkedIn Bio Optimiser, Salary Estimator and Skills Gap Report',
+      'Recruiter demo mode: one access code opens a pre-filled account that resets on every login, with a 14-step guided tour and an hourly cap on AI calls',
     ],
     links: [{ label: 'Live Site', url: 'https://frontendjobs.co.za' }],
   },
@@ -378,6 +379,6 @@ export const education = [
 export const skills = [
   { title: 'Front End', items: ['React', 'TypeScript', 'JavaScript', 'Vite', 'Tailwind CSS', 'HTML5 / CSS3', 'PWA / Service Workers', 'CodeMirror'] },
   { title: 'Back End & Data', items: ['Python', 'Flask', 'FastAPI', 'Node.js / Express', 'PostgreSQL', 'SQLite', 'Firestore', 'REST APIs'] },
-  { title: 'AI & Cloud', items: ['OpenAI API', 'Claude API', 'Embeddings', 'ElevenLabs TTS', 'Firebase', 'Cloud Run', 'Docker', 'DigitalOcean / Nginx'] },
+  { title: 'AI & Cloud', items: ['OpenAI API', 'Claude API', 'Embeddings', 'ElevenLabs TTS', 'Firebase', 'Cloud Run', 'Cloud SQL', 'Docker'] },
   { title: 'CS & Tools', items: ['C++', 'Qt', 'Java', 'Algorithms & Big-O', 'LaTeX', 'Git / GitHub', 'PowerShell / WSL', 'QA Testing'] },
 ];
