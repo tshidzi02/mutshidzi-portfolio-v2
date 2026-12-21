@@ -201,11 +201,11 @@ export const projects = [
     categories: ['academic'],
     status: 'academic',
     featured: false,
-    tags: ['Python', 'SciPy', 'Matplotlib', 'ODE Solvers'],
+    tags: ['MATLAB', 'ODE Solvers', 'Model Fitting', 'RMSE / AIC'],
     points: [
       'Compartmental simulation using SEIR and SEIRD differential-equation models',
       'Numerical ODE solvers tracking Susceptible, Exposed, Infected, Recovered and Deceased populations over time',
-      'Parameter sensitivity analysis on transmission, recovery and mortality rates with comparative plots',
+      'Fits both models to the same synthetic COVID-like data and compares them with RMSE and AIC, with code that reproduces every figure',
     ],
     links: [{ label: 'GitHub', url: 'https://github.com/tshidzi02/seird-seir-comparison-matlab' }],
   },
