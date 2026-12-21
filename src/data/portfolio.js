@@ -59,7 +59,7 @@ export const projects = [
       'AI tools suite: Interview Prep, LinkedIn Bio Optimiser, Salary Estimator and Skills Gap Report',
       'Recruiter demo mode: one access code opens a pre-filled account that resets on every login, with a 14-step guided tour and an hourly cap on AI calls',
     ],
-    links: [{ label: 'Live Site', url: 'https://frontendjobs.co.za' }],
+    links: [{ label: 'Live Site', url: 'https://frontendjobs.co.za' }, { label: 'GitHub', url: 'https://github.com/tshidzi02/FrontendJobs' }],
   },
   {
     id: 'texnest',
