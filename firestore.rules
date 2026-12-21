@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// ─────────────────────────────────────────────────────────────
+//  Portfolio security rules
+//  - Anyone can READ projects. Only you (the admin) can change them.
+//  - Anyone can SEND a contact message, but can't read anyone's messages.
+//  - Only you can read, mark-as-read or delete messages.
+//  ADMIN_EMAIL below is replaced by scripts\setup-firebase.ps1
+// ─────────────────────────────────────────────────────────────
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'tshidzi02@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function str(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /messages/{messageId} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'message', 'createdAt', 'read'])
+        && str(request.resource.data.name, 1, 100)
+        && str(request.resource.data.email, 3, 200)
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && str(request.resource.data.message, 1, 5000)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.read == false;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Recruiter access codes. The document ID IS the code (12 random characters),
+    // so someone can only read it if you gave them the code. Nobody can list them.
+    match /access/{code} {
+      allow get: if (resource != null && resource.data.active == true) || isAdmin();
+      allow list, write: if isAdmin();
+    }
+
+    // Master copy of the demo logins - only you can see it
+    match /private/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+frontend/build/
+functions/app/
+.firebase/
+firebase-debug.log
+.env
+.env.local
+backend/.env
+functions/.env
+backups/
+# client details - never commit
+backend/db/data/enquiries.json
+backend/db/data/bookings.json
