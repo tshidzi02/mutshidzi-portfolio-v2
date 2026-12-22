@@ -209,7 +209,7 @@ function Projects({ db, fs }) {
 }
 
 
-const EMPTY_CRED = { projectId: '', loginUrl: '', username: '', password: '', note: '' };
+const EMPTY_CRED = { projectId: '', demoUrl: '', loginUrl: '', username: '', password: '', note: '' };
 
 function AccessAdmin({ db, fs }) {
   const [creds, setCreds] = useState(null);
@@ -225,7 +225,7 @@ function AccessAdmin({ db, fs }) {
     );
   }, [db, fs]);
 
-  const clean = (list) => list.filter((c) => c.projectId && (c.username || c.password || c.note));
+  const clean = (list) => list.filter((c) => c.projectId && (c.demoUrl || c.loginUrl || c.username || c.password || c.note));
 
   async function saveCreds() {
     const list = clean(creds);
@@ -269,7 +269,8 @@ function AccessAdmin({ db, fs }) {
                 <option value="">Choose project…</option>
                 {projectOptions.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
               </select>
-              <input className="ainput" placeholder="Sign-in page URL" value={c.loginUrl} onChange={(e) => setRow(i, 'loginUrl', e.target.value)} />
+              <input className="ainput md:col-span-2" placeholder="One-click demo link (signs straight in), e.g. https://frontendjobs.co.za/demo?code=…" value={c.demoUrl || ''} onChange={(e) => setRow(i, 'demoUrl', e.target.value)} />
+              <input className="ainput" placeholder="…or a sign-in page URL" value={c.loginUrl || ''} onChange={(e) => setRow(i, 'loginUrl', e.target.value)} />
               <input className="ainput" placeholder="Username / email" value={c.username} onChange={(e) => setRow(i, 'username', e.target.value)} />
               <input className="ainput" placeholder="Password or code" value={c.password} onChange={(e) => setRow(i, 'password', e.target.value)} />
               <input className="ainput md:col-span-2" placeholder="Note (e.g. 'Click Sign in, then Demo project')" value={c.note} onChange={(e) => setRow(i, 'note', e.target.value)} />

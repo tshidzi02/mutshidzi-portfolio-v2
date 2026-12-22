@@ -86,6 +86,7 @@ export const projects = [
     categories: ['ai'],
     status: 'live',
     featured: true,
+    hasDemo: true,
     tags: ['JavaScript', 'Claude API', 'Web Speech API', 'HTML5 / CSS3'],
     points: [
       'Fully client-side AI teaching platform with four modules — File Teacher, Project Teacher, Code Compare and Code Analyzer — on the Anthropic Claude API',
@@ -140,6 +141,7 @@ export const projects = [
     categories: ['fullstack'],
     status: 'live',
     featured: false,
+    hasDemo: true,
     tags: ['React / Vite', 'Firebase Functions', 'Firestore', 'Web Scraping'],
     points: [
       'Gift registry where each gifter gets a unique code and claims gifts against a fixed "5-star" budget, so no one over- or under-gives',

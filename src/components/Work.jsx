@@ -18,10 +18,16 @@ function CopyButton({ text }) {
 function DemoLogins({ list }) {
   return (
     <div className="mt-5 border-2 border-sage bg-paper p-4">
-      <div className="mb-2 text-[9px] uppercase tracking-[0.2em] text-sage">Demo login</div>
+      <div className="mb-2 text-[9px] uppercase tracking-[0.2em] text-sage">Live demo</div>
       {list.map((c, i) => (
         <div key={i} className={`text-[11.5px] leading-relaxed ${i ? 'mt-3 border-t border-[var(--rule)] pt-3' : ''}`}>
-          {c.loginUrl && (
+          {c.demoUrl && (
+            <a href={c.demoUrl} target="_blank" rel="noreferrer"
+              className="inline-block bg-sage px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-cream transition hover:bg-rust">
+              Open the demo ↗
+            </a>
+          )}
+          {!c.demoUrl && c.loginUrl && (
             <div>
               <span className="text-mid">Sign in at: </span>
               <a href={c.loginUrl} target="_blank" rel="noreferrer" className="break-all underline hover:text-rust">{c.loginUrl}</a>
@@ -51,7 +57,7 @@ function AccessBar({ access }) {
       <div className="reveal mb-8 flex flex-wrap items-center justify-between gap-3 border-2 border-sage bg-paper px-5 py-4">
         <div className="text-[11.5px]">
           <span className="mr-2 bg-sage px-2 py-1 text-[9px] uppercase tracking-[0.15em] text-cream">Access granted</span>
-          {access.label ? `Welcome, ${access.label}. ` : ''}Demo logins are shown under each project that needs one.
+          {access.label ? `Welcome, ${access.label}. ` : ''}Every project with a live demo now has an "Open the demo" button. It signs you straight in, no account needed.
         </div>
         <button className="btn-line !px-3 !py-1.5" onClick={access.lock}>Hide logins</button>
       </div>
@@ -63,7 +69,7 @@ function AccessBar({ access }) {
       onSubmit={(e) => { e.preventDefault(); access.unlock(code); }}
     >
       <label className="flex min-w-[220px] flex-1 flex-col gap-1">
-        <span className="eyebrow">Have an access code? Unlock the demo logins</span>
+        <span className="eyebrow">Have an access code? Unlock the live demos</span>
         <input
           className="field uppercase tracking-[0.2em]"
           placeholder="XXXX-XXXX-XXXX"
@@ -80,7 +86,7 @@ function AccessBar({ access }) {
         {access.status === 'invalid'
           ? <span className="text-rust">That code isn't valid or has expired. </span>
           : null}
-        Some live apps need a login. <a href="#contact" className="underline hover:text-rust">Ask me for a code</a> to try them with a demo account.
+        One code opens a ready-made demo of every app, with no sign-up. <a href="#contact" className="underline hover:text-rust">Ask me for a code</a>.
       </p>
     </form>
   );
@@ -123,7 +129,7 @@ function ProjectRow({ p, index, creds, locked }) {
         </ul>
         {creds?.length > 0 && <DemoLogins list={creds} />}
         {!creds?.length && p.hasDemo && locked && (
-          <p className="mt-4 text-[10px] uppercase tracking-[0.15em] text-sage">✦ Demo login available with an access code</p>
+          <p className="mt-4 text-[10px] uppercase tracking-[0.15em] text-sage">✦ One-click live demo with an access code</p>
         )}
         {/* links on mobile */}
         {p.links?.length > 0 && (
@@ -142,6 +148,11 @@ function ProjectRow({ p, index, creds, locked }) {
             LIVE PRODUCT
           </div>
         )}
+        {(creds || []).filter((c) => c.demoUrl).slice(0, 1).map((c) => (
+          <a key="demo" href={c.demoUrl} target="_blank" rel="noreferrer" className="whitespace-nowrap bg-sage px-2 py-1 text-[9px] uppercase tracking-[0.2em] text-cream transition hover:bg-rust">
+            Open Demo ↗
+          </a>
+        ))}
         {p.links?.length ? (
           p.links.map((l) => (
             <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="whitespace-nowrap border-b border-ink pb-0.5 text-[9px] uppercase tracking-[0.2em] transition hover:border-rust hover:text-rust">
