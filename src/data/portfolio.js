@@ -152,7 +152,7 @@ export const projects = [
   },
   {
     id: 'exam-2026',
-    title: 'Exam 2026',
+    title: 'Mutshidzi’s Exam Helper',
     subtitle: 'AI study system for 8 CS & maths modules',
     categories: ['ai', 'academic'],
     status: 'live',
